@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUp,
@@ -8,11 +9,12 @@ import {
   Instagram,
   KeyRound,
   MessageCircle,
+  Power,
   ShoppingBag,
   Store,
 } from "lucide-react";
 import { GARAGE_INFO, buildWhatsAppLink } from "@/data/garage";
-import { playStarterSound } from "@/lib/starterSound";
+import { playStarterSound, stopStarterSound } from "@/lib/starterSound";
 import { TikTokIcon } from "@/components/BrandIcons";
 
 const FOOTER_NAV = [
@@ -33,9 +35,27 @@ const SPEC_ROWS = [
 ];
 
 export default function GarageFooter() {
+  const [ignitionOn, setIgnitionOn] = useState(false);
+
+  useEffect(() => {
+    const onStart = () => setIgnitionOn(true);
+    const onStop = () => setIgnitionOn(false);
+    window.addEventListener("ehrt-ignition", onStart);
+    window.addEventListener("ehrt-ignition-stop", onStop);
+    return () => {
+      window.removeEventListener("ehrt-ignition", onStart);
+      window.removeEventListener("ehrt-ignition-stop", onStop);
+    };
+  }, []);
+
   const handleStarter = () => {
-    playStarterSound();
-    window.dispatchEvent(new CustomEvent("ehrt-ignition"));
+    if (!ignitionOn) {
+      playStarterSound();
+      window.dispatchEvent(new CustomEvent("ehrt-ignition"));
+    } else {
+      stopStarterSound();
+      window.dispatchEvent(new CustomEvent("ehrt-ignition-stop"));
+    }
   };
 
   return (
@@ -66,10 +86,23 @@ export default function GarageFooter() {
             <button
               type="button"
               onClick={handleStarter}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-sm bg-garage-bg border border-garage-cluster/45 hover:border-garage-cluster text-garage-cluster font-mono text-xs tracking-[0.16em] uppercase transition-colors"
+              className={`inline-flex items-center gap-2 px-4 py-3 rounded-sm border font-mono text-xs tracking-[0.16em] uppercase transition-all ${
+                ignitionOn
+                  ? "bg-garage-red/20 border-garage-red-bright text-garage-cream shadow-[0_0_16px_rgba(224,36,36,0.35)]"
+                  : "bg-garage-bg border-garage-cluster/45 hover:border-garage-cluster text-garage-cluster"
+              }`}
             >
-              <KeyRound className="w-4 h-4" />
-              <span>ENGINE START</span>
+              {ignitionOn ? (
+                <>
+                  <Power className="w-4 h-4 text-garage-red-bright" />
+                  <span>ENGINE STOP</span>
+                </>
+              ) : (
+                <>
+                  <KeyRound className="w-4 h-4" />
+                  <span>ENGINE START</span>
+                </>
+              )}
             </button>
 
             <a

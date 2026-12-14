@@ -2,8 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { KeyRound, MapPin, Power, Wrench } from "lucide-react";
-import { GARAGE_INFO } from "@/data/garage";
+import { ArrowUpRight, KeyRound, MapPin, Power } from "lucide-react";
+import {
+  GARAGE_INFO,
+  GarageWibStatus,
+  getGarageWibStatus,
+} from "@/data/garage";
 import {
   playStarterSound,
   preloadStarterSound,
@@ -15,6 +19,7 @@ export default function HeroBadgeCard() {
   const [lightsOn, setLightsOn] = useState(false);
   const [cranking, setCranking] = useState(false);
   const [rpm, setRpm] = useState(0);
+  const [wibStatus, setWibStatus] = useState<GarageWibStatus | null>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
@@ -81,12 +86,24 @@ export default function HeroBadgeCard() {
 
   useEffect(() => {
     preloadStarterSound();
+    const updateWib = () => setWibStatus(getGarageWibStatus());
+    updateWib();
+    const wibTimer = setInterval(updateWib, 60000);
     const onExternalIgnition = () => {
       startAnalogIgnitionSweep();
     };
+    const onExternalIgnitionStop = () => {
+      stopTimers();
+      setLightsOn(false);
+      setCranking(false);
+      setRpm(0);
+    };
     window.addEventListener("ehrt-ignition", onExternalIgnition);
+    window.addEventListener("ehrt-ignition-stop", onExternalIgnitionStop);
     return () => {
+      clearInterval(wibTimer);
       window.removeEventListener("ehrt-ignition", onExternalIgnition);
+      window.removeEventListener("ehrt-ignition-stop", onExternalIgnitionStop);
       stopTimers();
     };
   }, [startAnalogIgnitionSweep, stopTimers]);
@@ -142,7 +159,7 @@ export default function HeroBadgeCard() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ transition: "transform 220ms ease-out" }}
-      className={`w-full max-w-sm bg-garage-surface/92 backdrop-blur-md border rounded-sm p-5 shadow-2xl relative overflow-hidden ${
+      className={`w-full max-w-sm bg-garage-surface/92 backdrop-blur-md border rounded-sm p-4 sm:p-5 shadow-2xl relative overflow-hidden ${
         lightsOn
           ? "border-garage-cluster/70 shadow-[0_0_45px_rgba(255,107,0,0.22)]"
           : "border-garage-border"
@@ -164,11 +181,12 @@ export default function HeroBadgeCard() {
       />
 
       {/* Interactive Emblem Container */}
-      <div className="relative w-44 h-28 mx-auto mb-3 z-10">
+      <div className="relative w-40 h-24 sm:w-44 sm:h-28 mx-auto mb-2.5 z-10">
         <Image
           src="/images/logo/ehrt-logo.png"
           alt="Emblem EHRT Garage"
           fill
+          sizes="176px"
           className={`object-contain transition-all duration-500 ${
             lightsOn
               ? "drop-shadow-[0_0_22px_rgba(255,146,43,0.65)] scale-[1.03]"
@@ -179,7 +197,7 @@ export default function HeroBadgeCard() {
       </div>
 
       {/* Classic Analog BMW E30 Tachometer */}
-      <div className="mb-3.5 relative z-10">
+      <div className="mb-3 relative z-10">
         <E30AnalogTachometer
           rpm={rpm}
           lightsOn={lightsOn}
@@ -188,7 +206,7 @@ export default function HeroBadgeCard() {
       </div>
 
       {/* Interactive Ignition / Headlight Toggle */}
-      <div className="flex justify-center mb-3.5 relative z-10">
+      <div className="flex justify-center mb-3 relative z-10">
         <button
           type="button"
           onClick={handleIgnition}
@@ -212,17 +230,37 @@ export default function HeroBadgeCard() {
         </button>
       </div>
 
-      <div className="space-y-2 border-t border-garage-border pt-3 text-xs sm:text-sm relative z-10">
-        <div className="flex items-start gap-2.5">
-          <MapPin className="w-4 h-4 text-garage-red-bright shrink-0 mt-0.5" />
-          <p className="text-garage-sand leading-snug">{GARAGE_INFO.address}</p>
-        </div>
-        <div className="flex items-start gap-2.5">
-          <Wrench className="w-4 h-4 text-garage-red-bright shrink-0 mt-0.5" />
-          <p className="text-garage-sand leading-snug">
+      {/* Compact Live Garage Status & Location Shortcut */}
+      <div className="flex items-center justify-between gap-2 border-t border-garage-border pt-2.5 text-[11px] relative z-10">
+        {wibStatus ? (
+          <span
+            className={`inline-flex items-center gap-1.5 font-mono px-2 py-1 rounded-sm border truncate ${
+              wibStatus.isOpen
+                ? "bg-emerald-950/60 border-emerald-500/35 text-emerald-300"
+                : "bg-amber-950/60 border-amber-500/35 text-amber-300"
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                wibStatus.isOpen ? "bg-emerald-400" : "bg-amber-400"
+              }`}
+            />
+            <span className="truncate">{wibStatus.label}</span>
+          </span>
+        ) : (
+          <span className="font-mono text-garage-sand truncate">
             {GARAGE_INFO.hours.weekdays}
-          </p>
-        </div>
+          </span>
+        )}
+
+        <a
+          href="#lokasi"
+          className="inline-flex items-center gap-1 font-mono text-garage-sand hover:text-garage-cluster transition-colors shrink-0"
+        >
+          <MapPin className="w-3.5 h-3.5 text-garage-red-bright" />
+          <span>Cibadak</span>
+          <ArrowUpRight className="w-3 h-3" />
+        </a>
       </div>
     </div>
   );

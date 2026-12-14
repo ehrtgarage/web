@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ArrowDownRight, MessageCircle } from "lucide-react";
 import { GARAGE_INFO, buildWhatsAppLink } from "@/data/garage";
 import HeroBadgeCard from "@/components/HeroBadgeCard";
+import HeroIgnitionBackdrop from "@/components/HeroIgnitionBackdrop";
 
 const MARQUEE_ITEMS = [
   "SPESIALIS BMW KLASIK",
@@ -20,20 +20,8 @@ export default function HeroSection() {
       id="top"
       className="relative min-h-[92vh] flex flex-col justify-between pt-24 overflow-hidden bg-garage-bg"
     >
-      {/* Background Real Photo with 35mm Warm Automotive Film Grading */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/workshop/e30-mtech-putih.jpg"
-          alt="BMW E30 M-Tech II Putih hasil garapan EHRT Garage di Cibadak, Sukabumi"
-          fill
-          sizes="100vw"
-          priority
-          className="object-cover object-[60%_55%] opacity-55 scale-[1.02] film-grade"
-        />
-        {/* Warm Charcoal & Asphalt Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-r from-garage-bg via-garage-bg/82 to-garage-bg/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-garage-bg via-transparent to-garage-bg/80" />
-      </div>
+      {/* Background Real Photo with Ignition Halogen Beam Reaction */}
+      <HeroIgnitionBackdrop />
 
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-16 my-auto">

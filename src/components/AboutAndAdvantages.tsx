@@ -14,7 +14,7 @@ export default function AboutAndAdvantages() {
           <div className="lg:col-span-6 min-w-0 grid grid-cols-12 gap-4 items-center">
             <div className="col-span-7 bg-[#0b0a09] p-2 rounded-sm border border-garage-border shadow-2xl group">
               <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] tracking-widest text-garage-cluster uppercase">
-                <span>FRAME 01 // TIM EHRT</span>
+                <span>TIM EHRT GARAGE</span>
                 <span>EST. {GARAGE_INFO.established}</span>
               </div>
               <div className="relative aspect-[4/5] rounded-sm overflow-hidden">
@@ -22,6 +22,7 @@ export default function AboutAndAdvantages() {
                   src="/images/workshop/tim-ehrt.jpg"
                   alt="Tim EHRT Garage di Cibadak Sukabumi"
                   fill
+                  sizes="(max-width: 1024px) 58vw, 30vw"
                   className="object-cover film-grade"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
@@ -40,11 +41,12 @@ export default function AboutAndAdvantages() {
                     src="/images/workshop/ornamen-e30-lips.jpg"
                     alt="Ornamen front-cut BMW E30 dan koleksi lips di dinding bambu EHRT"
                     fill
+                    sizes="(max-width: 1024px) 42vw, 22vw"
                     className="object-cover film-grade"
                   />
                 </div>
                 <p className="font-mono text-[9px] tracking-widest text-garage-muted uppercase pt-1.5 px-1">
-                  02A · SUASANA GARASI
+                  AREA DEPAN GARASI
                 </p>
               </div>
               <div className="bg-garage-card border border-garage-border p-4 rounded-sm">
@@ -150,6 +152,7 @@ export default function AboutAndAdvantages() {
                       src={adv.image}
                       alt={adv.title}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover object-[50%_58%] group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -165,6 +168,7 @@ export default function AboutAndAdvantages() {
                 src="/images/workshop/ruang-tunggu.jpg"
                 alt="Ruang Tunggu Ber-AC dengan Meja Blok Mesin di EHRT Garage"
                 fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
             </div>

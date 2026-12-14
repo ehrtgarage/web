@@ -11,7 +11,11 @@ import {
   Navigation,
   Satellite,
 } from "lucide-react";
-import { GARAGE_INFO } from "@/data/garage";
+import {
+  GARAGE_INFO,
+  GarageWibStatus,
+  getGarageWibStatus,
+} from "@/data/garage";
 
 type MapMode = "dark" | "satellite" | "standard";
 
@@ -28,37 +32,10 @@ const MODE_OPTIONS: Array<{
 export default function GarageMapHud() {
   const [mode, setMode] = useState<MapMode>("dark");
   const [copied, setCopied] = useState(false);
-  const [wibStatus, setWibStatus] = useState<{
-    isOpen: boolean;
-    label: string;
-  } | null>(null);
+  const [wibStatus, setWibStatus] = useState<GarageWibStatus | null>(null);
 
   useEffect(() => {
-    const computeWib = () => {
-      const now = new Date();
-      const fmt = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Jakarta",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-      const parts = fmt.formatToParts(now);
-      const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
-      const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
-      const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
-      const mins = hour * 60 + minute;
-      const isWorkday = weekday !== "Sun";
-      const isOpen = isWorkday && mins >= 8 * 60 + 30 && mins < 17 * 60;
-      setWibStatus({
-        isOpen,
-        label: isOpen
-          ? "BUKA · s/d 17.00 WIB"
-          : weekday === "Sun"
-          ? "MINGGU · BY APPOINTMENT"
-          : "TUTUP · BUKA 08.30 WIB",
-      });
-    };
+    const computeWib = () => setWibStatus(getGarageWibStatus());
     computeWib();
     const id = setInterval(computeWib, 60000);
     return () => clearInterval(id);

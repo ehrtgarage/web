@@ -750,6 +750,38 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export interface GarageWibStatus {
+  isOpen: boolean;
+  label: string;
+}
+
+/** Computes current open/closed garage status in Asia/Jakarta (WIB). */
+export function getGarageWibStatus(now: Date = new Date()): GarageWibStatus {
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jakarta",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  const parts = fmt.formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
+  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
+  const mins = hour * 60 + minute;
+  const isWorkday = weekday !== "Sun";
+  const isOpen = isWorkday && mins >= 8 * 60 + 30 && mins < 17 * 60;
+
+  return {
+    isOpen,
+    label: isOpen
+      ? "BUKA · s/d 17.00 WIB"
+      : weekday === "Sun"
+      ? "MINGGU · BY APPOINTMENT"
+      : "TUTUP · BUKA 08.30 WIB",
+  };
+}
+
 export function buildWhatsAppLink(customMessage?: string): string {
   const defaultMsg =
     "Halo EHRT Garage, saya ingin konsultasi terkait servis / convert / restorasi BMW saya.";

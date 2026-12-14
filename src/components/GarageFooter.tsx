@@ -26,6 +26,12 @@ const FOOTER_NAV = [
   { label: "FAQ Pelanggan", href: "#faq" },
 ];
 
+const SPEC_ROWS = [
+  { label: "FOKUS", value: "KHUSUS BMW" },
+  { label: "PILAR", value: "CONVERT · RESTORASI · REPAINT" },
+  { label: "LOKASI", value: "CIBADAK · SUKABUMI" },
+];
+
 export default function GarageFooter() {
   const handleStarter = () => {
     playStarterSound();
@@ -107,25 +113,37 @@ export default function GarageFooter() {
               hingga repaint berkualitas.
             </p>
 
-            {/* Classic BMW VIN-Style Spec Plate */}
-            <div className="bg-garage-surface/80 border border-garage-border rounded-sm p-3.5 font-mono text-[10px] space-y-1.5">
-              <div className="flex items-center justify-between border-b border-garage-border/70 pb-1 text-garage-cluster">
-                <span>PELAT IDENTITAS SPESIALIS BMW</span>
-                <span>EST. {GARAGE_INFO.established}</span>
+            {/* Classic BMW VIN-Style Typenschild Spec Plate */}
+            <div className="relative bg-[#141210] border border-garage-border rounded-sm p-4 font-mono shadow-inner">
+              {/* Subtle Stamped Corner Rivets */}
+              <span className="absolute top-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-garage-border" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-garage-border" />
+              <span className="absolute bottom-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-garage-border" />
+              <span className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-garage-border" />
+
+              <div className="flex items-center justify-between gap-2 border-b border-garage-border/80 pb-2 mb-2.5">
+                <span className="text-[10px] tracking-[0.14em] uppercase text-garage-cluster font-semibold">
+                  EHRT // SPESIALIS BMW
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded-sm bg-garage-cluster/15 border border-garage-cluster/40 text-garage-cluster whitespace-nowrap">
+                  EST. {GARAGE_INFO.established}
+                </span>
               </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-garage-sand">
-                <span className="text-garage-muted">FOKUS:</span>
-                <span className="text-right text-garage-cream">
-                  KHUSUS BMW
-                </span>
-                <span className="text-garage-muted">PILAR:</span>
-                <span className="text-right text-garage-cream">
-                  CONVERT · RESTORASI · REPAINT
-                </span>
-                <span className="text-garage-muted">LOKASI:</span>
-                <span className="text-right text-garage-cream">
-                  CIBADAK · SUKABUMI
-                </span>
+
+              <div className="divide-y divide-dashed divide-garage-border/60 text-[10px] sm:text-[11px]">
+                {SPEC_ROWS.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-baseline justify-between gap-3 py-1.5 first:pt-0 last:pb-0"
+                  >
+                    <span className="text-garage-muted tracking-wider shrink-0">
+                      {row.label}
+                    </span>
+                    <span className="text-garage-cream text-right tracking-wide">
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

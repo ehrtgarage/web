@@ -85,9 +85,14 @@ export interface FaqItem {
   answer: string;
 }
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.ehrtgarage.id"
+).replace(/\/+$/, "");
+
 export const GARAGE_INFO = {
   name: "EHRT Garage",
   fullName: "Ega Hermawan Racing Team",
+  siteUrl: SITE_URL,
   established: "2018",
   pic: "Admin",
   tagline:

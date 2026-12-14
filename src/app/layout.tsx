@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { GARAGE_INFO } from "@/data/garage";
+import { FAQ_ITEMS, GARAGE_INFO, SERVICES, SITE_URL } from "@/data/garage";
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -22,26 +22,53 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_TITLE = `${GARAGE_INFO.name} — Spesialis BMW Klasik, Convert, Restoration & Repaint | Sukabumi`;
+const SITE_DESCRIPTION =
+  "EHRT Garage (Ega Hermawan Racing Team) di Cibadak, Sukabumi. Bengkel spesialis BMW (E30, E36, E46, E34, E39 & seri BMW lainnya): Convert, Restoration, Repaint, Mesin, Kaki-Kaki & Diagnostik ECU.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://ehrtgarage.vercel.app"
-  ),
-  title: `${GARAGE_INFO.name} — Spesialis BMW Klasik, Convert, Restoration & Repaint | Sukabumi`,
-  description:
-    "EHRT Garage (Ega Hermawan Racing Team) di Cibadak, Sukabumi. Bengkel spesialis BMW (E30, E36, E46 & seri lainnya): Convert, Restoration, Repaint, Mesin, Kaki-Kaki & Diagnostik ECU.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${GARAGE_INFO.name}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: GARAGE_INFO.name,
+  authors: [{ name: GARAGE_INFO.fullName, url: SITE_URL }],
+  creator: GARAGE_INFO.fullName,
+  publisher: GARAGE_INFO.name,
+  category: "Automotive",
   keywords: [
     "EHRT Garage",
     "Ega Hermawan Racing Team",
     "Bengkel BMW Sukabumi",
     "Bengkel Spesialis BMW Cibadak",
+    "Bengkel BMW Jawa Barat",
     "Restorasi BMW E30",
-    "Convert BMW E30",
-    "Repaint BMW Sukabumi",
+    "Convert BMW E30 M-Tech",
+    "Repaint BMW Klasik",
     "Bengkel BMW E36 E46 Sukabumi",
+    "Tune Up & Diagnostik ECU BMW",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: `${GARAGE_INFO.name} — Spesialis BMW Klasik, Convert, Restoration & Repaint`,
     description: GARAGE_INFO.tagline,
+    url: SITE_URL,
+    siteName: GARAGE_INFO.name,
     type: "website",
     locale: "id_ID",
     images: [
@@ -53,6 +80,16 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${GARAGE_INFO.name} — Spesialis BMW Klasik, Convert, Restoration & Repaint`,
+    description: GARAGE_INFO.tagline,
+    images: ["/images/workshop/e30-mtech-putih.jpg"],
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -60,22 +97,101 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const autoRepairId = `${SITE_URL}/#autorepair`;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    name: GARAGE_INFO.name,
-    alternateName: GARAGE_INFO.fullName,
-    description: GARAGE_INFO.tagline,
-    foundingDate: GARAGE_INFO.established,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Jl. Raya Karang Tengah, Cibadak",
-      addressLocality: "Sukabumi",
-      addressRegion: "Jawa Barat",
-      addressCountry: "ID",
-    },
-    openingHours: "Mo-Sa 08:30-17:00",
-    sameAs: [GARAGE_INFO.instagram, GARAGE_INFO.facebook],
+    "@graph": [
+      {
+        "@type": "AutoRepair",
+        "@id": autoRepairId,
+        name: GARAGE_INFO.name,
+        alternateName: GARAGE_INFO.fullName,
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/logo/ehrt-logo.png`,
+        image: [
+          `${SITE_URL}/images/workshop/e30-mtech-putih.jpg`,
+          `${SITE_URL}/images/workshop/fasad-bambu.jpg`,
+        ],
+        description: SITE_DESCRIPTION,
+        foundingDate: GARAGE_INFO.established,
+        telephone: `+${GARAGE_INFO.whatsappNumber}`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Jl. Raya Karang Tengah, Cibadak",
+          addressLocality: "Sukabumi",
+          addressRegion: "Jawa Barat",
+          addressCountry: "ID",
+        },
+        hasMap: GARAGE_INFO.mapsUrl,
+        openingHours: "Mo-Sa 08:30-17:00",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "08:30",
+            closes: "17:00",
+          },
+        ],
+        areaServed: [
+          "Sukabumi",
+          "Cibadak",
+          "Bogor",
+          "Jakarta",
+          "Bandung",
+          "Jawa Barat",
+        ],
+        knowsAbout: [
+          "BMW E30",
+          "BMW E36",
+          "BMW E46",
+          "BMW E34",
+          "BMW E39",
+          "Restorasi BMW Klasik",
+          "Convert Bodi BMW",
+          "Repaint & Detailing BMW",
+          "Diagnostik ECU BMW",
+        ],
+        makesOffer: SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.shortDesc,
+          },
+        })),
+        sameAs: [GARAGE_INFO.instagram, GARAGE_INFO.facebook],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: `${GARAGE_INFO.name} — Bengkel Spesialis BMW Cibadak, Sukabumi`,
+        inLanguage: "id-ID",
+        publisher: {
+          "@id": autoRepairId,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: FAQ_ITEMS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (

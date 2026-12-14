@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 export type LiveryMode = "oem" | "m-stripe";
 export type HeadlightMode = "off" | "yellow" | "white";
 export type StanceMode = "oem" | "stance";
@@ -97,6 +99,51 @@ export default function E30PreviewSvg({
   onToggleHood,
 }: E30PreviewSvgProps) {
   const dropY = stance === "stance" ? 9 : 0;
+  const [hoodAngle, setHoodAngle] = useState(hoodOpen ? 52 : 0);
+  const angleRef = useRef(hoodOpen ? 52 : 0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = hoodOpen ? 52 : 0;
+
+    if (prefersReduced) {
+      angleRef.current = target;
+      setHoodAngle(target);
+      return;
+    }
+
+    const startVal = angleRef.current;
+    if (Math.abs(target - startVal) < 0.1) return;
+
+    const duration = 520;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - startTime) / duration);
+      // Smooth cubic ease-out
+      const eased = 1 - Math.pow(1 - p, 3);
+      const next = startVal + (target - startVal) * eased;
+      angleRef.current = next;
+      setHoodAngle(next);
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [hoodOpen]);
+
+  // Exact SVG coordinates of mid-hood attachment point as clamshell pivots around (774, 182)
+  const rad = (hoodAngle * Math.PI) / 180;
+  const dxMid = -94;
+  const dyMid = -7;
+  const strutX = 774 + dxMid * Math.cos(rad) - dyMid * Math.sin(rad);
+  const strutY = 182 + dxMid * Math.sin(rad) + dyMid * Math.cos(rad);
+  const bayVisibility = Math.min(1, hoodAngle / 28);
 
   return (
     <div className="relative w-full h-full min-h-[290px] sm:min-h-[370px] bg-gradient-to-b from-[#171412] via-[#12100e] to-[#0a0908] flex flex-col justify-between overflow-hidden">
@@ -264,84 +311,94 @@ export default function E30PreviewSvg({
             />
 
             {/* BMW Inline-6 (M20/M50) Engine Bay Reveal when Clamshell Hood Opens */}
-            <g
-              style={{
-                opacity: hoodOpen ? 1 : 0,
-                transition: "opacity 320ms ease",
-              }}
-            >
-              {/* Recessed Dark Engine Compartment Bay */}
+            <g opacity={bayVisibility}>
+              {/* Deep Dark Engine Compartment Cutout */}
               <path
-                d="M 588 166 L 598 184 L 758 188 L 771 182 Z"
-                fill="#0b0a09"
-                stroke="#26231f"
-                strokeWidth="1.2"
+                d="M 586 166 L 598 196 L 758 198 L 772 182 Z"
+                fill="#090807"
+                stroke="#292524"
+                strokeWidth="1.5"
               />
               {/* Warm Under-Hood Worklight Glow */}
               <ellipse
                 cx="676"
                 cy="168"
-                rx="78"
-                ry="22"
+                rx="84"
+                ry="28"
                 fill="#FF922B"
-                opacity="0.16"
+                opacity="0.24"
               />
               {/* Engine Block & Slanted Ribbed Valve Cover (6-Cylinder M20) */}
               <polygon
-                points="612,182 618,154 714,158 712,184"
+                points="608,192 616,154 716,158 714,193"
                 fill="#27272a"
-                stroke="#52525b"
-                strokeWidth="1.2"
+                stroke="#71717a"
+                strokeWidth="1.4"
               />
               <polygon
-                points="622,155 628,145 708,149 706,158"
-                fill="#a1a1aa"
-                stroke="#e4e4e7"
-                strokeWidth="0.9"
+                points="620,155 628,141 710,146 708,158"
+                fill="#d4d4d8"
+                stroke="#fafafa"
+                strokeWidth="1"
               />
               {/* Cooling Ribs on Valve Cover */}
-              <line x1="632" y1="149" x2="700" y2="152" stroke="#52525b" strokeWidth="1" />
-              <line x1="631" y1="152" x2="699" y2="155" stroke="#52525b" strokeWidth="1" />
+              <line x1="631" y1="146" x2="702" y2="150" stroke="#52525b" strokeWidth="1.2" />
+              <line x1="630" y1="150" x2="701" y2="154" stroke="#52525b" strokeWidth="1.2" />
               {/* 6-Cylinder Aluminum Intake Manifold Runners */}
-              {[632, 644, 656, 668, 680, 692].map((rx) => (
+              {[628, 641, 654, 667, 680, 693].map((rx) => (
                 <path
                   key={rx}
-                  d={`M ${rx} 159 Q ${rx + 4} 148 ${rx + 9} 161`}
+                  d={`M ${rx} 162 Q ${rx + 4} 145 ${rx + 10} 164`}
                   fill="none"
-                  stroke="#d4d4d8"
-                  strokeWidth="2.4"
+                  stroke="#e4e4e7"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
                 />
               ))}
               {/* Signature Strut Tower Brace (M-Red Bar) */}
-              <circle cx="674" cy="176" r="10" fill="#18181b" stroke="#71717a" strokeWidth="1.2" />
+              <circle cx="672" cy="182" r="11" fill="#18181b" stroke="#a1a1aa" strokeWidth="1.3" />
               <path
-                d="M 622 172 L 664 148 L 688 148 L 674 176"
+                d="M 616 178 L 660 146 L 688 146 L 672 182"
                 fill="none"
-                stroke="#C81E1E"
-                strokeWidth="2.8"
+                stroke="#E02424"
+                strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               {/* Front Radiator, Fan Shroud & Upper Coolant Hose */}
-              <rect x="734" y="156" width="16" height="27" rx="1.5" fill="#1f2937" stroke="#64748b" strokeWidth="1" />
+              <rect x="734" y="156" width="18" height="34" rx="1.5" fill="#1e293b" stroke="#94a3b8" strokeWidth="1.2" />
               <path
-                d="M 710 156 Q 724 152 734 162"
+                d="M 710 156 Q 724 150 735 162"
                 fill="none"
                 stroke="#18181b"
-                strokeWidth="3.2"
+                strokeWidth="3.6"
                 strokeLinecap="round"
               />
-              {/* Telescopic Hood Gas Strut supporting Forward Clamshell */}
-              <line
-                x1="712"
-                y1="178"
-                x2="716"
-                y2="108"
-                stroke="#a1a1aa"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
+              {/* Telescopic Hood Gas Strut tracking Lifted Clamshell */}
+              {hoodAngle > 4 && (
+                <line
+                  x1="708"
+                  y1="184"
+                  x2={strutX}
+                  y2={strutY}
+                  stroke="#d4d4d8"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              )}
+              {/* Engine Bay Callout Badge */}
+              <rect x="614" y="118" width="112" height="18" rx="2" fill="#0c0b0a" fillOpacity="0.88" stroke="#FF6B00" strokeOpacity="0.65" strokeWidth="1" />
+              <text
+                x="670"
+                y="130"
+                textAnchor="middle"
+                fill="#FF922B"
+                fontSize="8.5"
+                fontFamily="monospace"
+                letterSpacing="1"
+              >
+                INLINE-6 · M20/M50
+              </text>
             </g>
 
             {/* M-Tech II Rear Wing / Spoiler */}
@@ -475,7 +532,7 @@ export default function E30PreviewSvg({
               strokeWidth="3"
             />
 
-            {/* Signature Forward-Hinged BMW E30 Clamshell Hood (Interactive) */}
+            {/* Signature Forward-Hinged BMW E30 Clamshell Hood (Native SVG Rotate) */}
             <g
               onClick={onToggleHood}
               role="button"
@@ -491,39 +548,31 @@ export default function E30PreviewSvg({
                   onToggleHood();
                 }
               }}
+              transform={`rotate(${hoodAngle.toFixed(2)} 774 182)`}
               className="cursor-pointer focus:outline-none"
-              style={{
-                transformOrigin: "774px 182px",
-                transform: hoodOpen ? "rotate(48deg)" : "rotate(0deg)",
-                transition: "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)",
-              }}
             >
-              {/* Painted Hood Outer Skin */}
+              {/* Painted Hood Outer Skin + Sculpted Under-Lip */}
               <path
-                d="M 584 166 L 690 172 L 774 182 L 774 186 L 592 175 Z"
+                d="M 584 166 L 684 170 L 774 182 L 774 190 L 680 183 L 589 178 Z"
                 fill="url(#e30Paint)"
                 stroke="#181614"
-                strokeWidth="1.4"
+                strokeWidth="1.5"
               />
-              {/* Under-Hood Structural Frame Ribbing (visible when opened forward) */}
-              <line
-                x1="596"
-                y1="173"
-                x2="764"
-                y2="184"
-                stroke="#1c1917"
-                strokeWidth="2.5"
-                opacity={hoodOpen ? 0.9 : 0}
+              {/* Under-Hood Structural Sound-Deadening Pad & Ribbing */}
+              <path
+                d="M 594 175 L 682 181 L 766 187 L 764 191 L 594 181 Z"
+                fill="#1c1917"
+                opacity={bayVisibility}
               />
               {/* Gloss Highlight along Hood Crest */}
               <line
-                x1="590"
+                x1="588"
                 y1="166"
-                x2="768"
+                x2="770"
                 y2="181"
                 stroke="#ffffff"
-                strokeOpacity="0.32"
-                strokeWidth="1.4"
+                strokeOpacity="0.45"
+                strokeWidth="1.6"
               />
             </g>
 

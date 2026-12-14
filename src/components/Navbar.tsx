@@ -59,6 +59,15 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
@@ -153,6 +162,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle Menu"
+              aria-expanded={menuOpen}
               className="lg:hidden p-2 rounded-sm border border-garage-border bg-garage-surface/80 text-garage-cream"
             >
               {menuOpen ? (

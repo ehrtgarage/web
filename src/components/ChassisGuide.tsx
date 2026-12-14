@@ -144,6 +144,7 @@ export default function ChassisGuide() {
               src={current.image}
               alt={`Penanganan ${current.code} di EHRT Garage`}
               fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover object-[50%_62%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />

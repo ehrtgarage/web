@@ -85,6 +85,7 @@ export default function PillarsShowcase() {
               src={active.image}
               alt={active.title}
               fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover object-[50%_60%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />

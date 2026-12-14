@@ -107,6 +107,15 @@ export default function AmberClusterProgress() {
   const [sweepRatio, setSweepRatio] = useState<number | null>(null);
   const [shiftOpen, setShiftOpen] = useState(false);
   const sweepTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const clusterRootRef = useRef<HTMLDivElement>(null);
+
+  const stopIgnitionSweep = useCallback(() => {
+    if (sweepTimerRef.current) {
+      clearInterval(sweepTimerRef.current);
+      sweepTimerRef.current = null;
+    }
+    setSweepRatio(null);
+  }, []);
 
   const runIgnitionSweep = useCallback(() => {
     if (sweepTimerRef.current) {
@@ -169,19 +178,43 @@ export default function AmberClusterProgress() {
     };
 
     const onIgnition = () => runIgnitionSweep();
+    const onIgnitionStop = () => stopIgnitionSweep();
 
     updateScroll();
     preloadStarterSound();
     window.addEventListener("scroll", updateScroll, { passive: true });
     window.addEventListener("resize", updateScroll, { passive: true });
     window.addEventListener("ehrt-ignition", onIgnition);
+    window.addEventListener("ehrt-ignition-stop", onIgnitionStop);
     return () => {
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);
       window.removeEventListener("ehrt-ignition", onIgnition);
+      window.removeEventListener("ehrt-ignition-stop", onIgnitionStop);
       if (sweepTimerRef.current) clearInterval(sweepTimerRef.current);
     };
-  }, [runIgnitionSweep]);
+  }, [runIgnitionSweep, stopIgnitionSweep]);
+
+  useEffect(() => {
+    if (!shiftOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShiftOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        clusterRootRef.current &&
+        !clusterRootRef.current.contains(e.target as Node)
+      ) {
+        setShiftOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [shiftOpen]);
 
   // Sync Gear indicator cleanly with the same viewport trigger as Navbar Scroll-Spy
   useEffect(() => {
@@ -216,7 +249,8 @@ export default function AmberClusterProgress() {
 
   return (
     <div
-      className={`fixed bottom-4 left-14 md:bottom-5 md:left-16 z-40 transition-all duration-300 ${
+      ref={clusterRootRef}
+      className={`fixed bottom-4 left-4 md:bottom-5 md:left-5 z-40 transition-all duration-300 ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-4 pointer-events-none"

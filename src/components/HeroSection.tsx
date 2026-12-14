@@ -5,7 +5,7 @@ import HeroBadgeCard from "@/components/HeroBadgeCard";
 
 const MARQUEE_ITEMS = [
   "SPESIALIS BMW KLASIK",
-  "CONVERT & CUSTOM BUILD",
+  "CONVERT & CUSTOM",
   "TOTAL RESTORATION",
   "BODY REPAIR & REPAINT",
   "E30 · E36 · E46",
@@ -26,6 +26,7 @@ export default function HeroSection() {
           src="/images/workshop/e30-mtech-putih.jpg"
           alt="BMW E30 M-Tech II Putih hasil garapan EHRT Garage di Cibadak, Sukabumi"
           fill
+          sizes="100vw"
           priority
           className="object-cover object-[60%_55%] opacity-55 scale-[1.02] film-grade"
         />

@@ -103,7 +103,7 @@ export default function GarageMapHud() {
           </span>
           {wibStatus && (
             <span
-              className={`hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] px-2 py-0.5 rounded-sm border ${
+              className={`inline-flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] px-2 py-0.5 rounded-sm border whitespace-nowrap shrink-0 ${
                 wibStatus.isOpen
                   ? "bg-emerald-950/70 border-emerald-500/40 text-emerald-300"
                   : "bg-amber-950/70 border-amber-500/40 text-amber-300"

@@ -48,6 +48,8 @@ export default function GallerySection() {
 
   useEffect(() => {
     if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxIdx(null);
       if (e.key === "ArrowRight")
@@ -62,7 +64,10 @@ export default function GallerySection() {
         );
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxIdx, visibleItems.length]);
 
   const activePhoto = lightboxIdx !== null ? visibleItems[lightboxIdx] : null;
@@ -176,6 +181,11 @@ export default function GallerySection() {
                       src={item.src}
                       alt={item.title}
                       fill
+                      sizes={
+                        idx === 0 && filter === "Semua"
+                          ? "(max-width: 1024px) 100vw, 66vw"
+                          : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      }
                       className="object-cover object-[50%_58%] film-grade group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />

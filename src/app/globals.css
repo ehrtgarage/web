@@ -12,6 +12,10 @@
     max-width: 100%;
   }
 
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
   ::selection {
     background-color: #c81e1e;
     color: #f4efe6;

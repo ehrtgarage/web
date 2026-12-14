@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { KeyRound, Lightbulb, MapPin, Wrench } from "lucide-react";
+import { KeyRound, MapPin, Power, Wrench } from "lucide-react";
 import { GARAGE_INFO } from "@/data/garage";
 import {
   playStarterSound,
@@ -101,6 +101,7 @@ export default function HeroBadgeCard() {
       setLightsOn(false);
       setCranking(false);
       setRpm(0);
+      window.dispatchEvent(new CustomEvent("ehrt-ignition-stop"));
     }
   };
 
@@ -199,7 +200,7 @@ export default function HeroBadgeCard() {
         >
           {lightsOn ? (
             <>
-              <Lightbulb className="w-4 h-4 text-garage-red-bright" />
+              <Power className="w-4 h-4 text-garage-red-bright" />
               <span>ENGINE STOP</span>
             </>
           ) : (

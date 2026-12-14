@@ -150,7 +150,7 @@ export const PILLARS: PillarItem[] = [
     title: "Total Restoration",
     subtitle: "Mengembalikan jiwa, struktur bodi, dan kerapian BMW klasik",
     description:
-      "Mulai dari pengerjaan bodi keropos dan fabrikasi panel berbahan plat + epoksi, peremajaan mesin 4 & 6 silinder (M10, M20, M40, M50), perapihan interior M-Tech, hingga kaki-kaki yang senyap dikendarai.",
+      "Mulai dari pengerjaan bodi keropos dan fabrikasi panel berbahan plat + epoksi, peremajaan mesin 4 & 6 silinder (M10, M20, M40, M50), perapihan interior, hingga kaki-kaki yang senyap dikendarai.",
     highlights: [
       "Fabrikasi bodi, las sasis & pelapisan epoksi menyeluruh",
       "Overhaul & peremajaan mesin 4 & 6 silinder BMW",
@@ -362,10 +362,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "interior-e30",
     src: "/images/workshop/interior-e30-mtech.jpg",
-    title: "Interior BMW E30 M-Tech Restored",
+    title: "Interior BMW E30 Coupe",
     category: "Karya & Hasil Jadi",
     caption:
-      "Kabin E30 rapi lengkap dengan setir M-Tech jahitan tricolor, jok sport, dan doortrim segar.",
+      "Kabin BMW E30 Coupe rapi lengkap dengan setir M-Tech jahitan tricolor, jok sport, dan doortrim segar.",
   },
   {
     id: "e30-cat-proses",

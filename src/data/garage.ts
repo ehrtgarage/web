@@ -43,6 +43,7 @@ export interface GalleryItem {
     | "Koleksi Part & Velg"
     | "Fasilitas & Tim";
   caption: string;
+  objectPosition?: string;
 }
 
 export interface AdvantageItem {
@@ -133,13 +134,13 @@ export const PILLARS: PillarItem[] = [
     title: "Convert & Custom Build",
     subtitle: "Ubah karakter bodi & tampilan sesuai impian Bimmer sejati",
     description:
-      "Berpengalaman menggarap konversi bodi ikonik—mulai dari konversi pintu & bodi coupe/touring, pemasangan bodykit M-Tech lengkap dengan part OEM, hingga setup stance dan velg BBS yang proporsional.",
+      "Berpengalaman menggarap konversi bodi ikonik—mulai dari konversi 4-door ke 2-door Coupe, Touring (Station Wagon), Panel Van custom, pemasangan bodykit M-Tech, hingga setup fitment velg BBS yang proporsional.",
     highlights: [
-      "Konversi bodi coupe / M-Tech / custom build presisi",
-      "Ketersediaan part & panel konversi klasik BMW",
+      "Konversi bodi 2-Door Coupe, Touring, Panel Van & bodykit M-Tech",
+      "Ketersediaan part, doortrim & panel konversi klasik BMW",
       "Setup fitment velg, suspensi & stance rapi",
     ],
-    chassisFocus: "BMW E30 · E36 · E46 · Custom",
+    chassisFocus: "BMW E30 · E36 · E46 · Custom Convert",
     image: "/images/workshop/e30-convert.jpg",
     imageCaption:
       "Unit BMW E30 custom convert di area utama bengkel EHRT Garage.",
@@ -219,6 +220,21 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     afterLabel: "Fresh Repaint Merah & Rakit",
     beforeAlt: "Tahap fitting apron dan bemper depan BMW E30 M-Tech II",
     afterAlt: "Hasil repaint merah mengkilap BMW E30 di EHRT Garage",
+  },
+  {
+    id: "coupe-convert-build",
+    tabLabel: "Case 04 · Convert 4-Door → Coupe",
+    title: "FABRIKASI PELAT & CONVERT BODI 2-DOOR COUPE",
+    subtitle:
+      "Transformasi nyata konversi BMW E30 4-door menjadi 2-door Coupe: mulai dari pengelasan quarter panel plat baru & pintu panjang hingga tampil mengkilap.",
+    beforeSrc: "/images/workshop/e30-convert-kupe-las.jpg",
+    afterSrc: "/images/workshop/e30-coupe-merah-jadi.jpg",
+    beforeLabel: "Fabrikasi Plat & Pintu Coupe",
+    afterLabel: "E30 Coupe Merah Selesai",
+    beforeAlt:
+      "Proses pengelasan quarter panel dan konversi pintu BMW E30 2-door coupe di EHRT Garage",
+    afterAlt:
+      "BMW E30 Coupe 2-door merah hasil convert dan repaint EHRT Garage",
   },
 ];
 
@@ -328,12 +344,49 @@ export const ADVANTAGES: AdvantageItem[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "e30-hijau-stance",
-    src: "/images/workshop/e30-hijau-stance.jpg",
-    title: "BMW E30 M TECH II BODYKIT REPLIKA",
+    id: "e30-coupe-merah-jadi",
+    src: "/images/workshop/e30-coupe-merah-jadi.jpg",
+    title: "BMW E30 Coupe 2-Door Convert Merah",
     category: "Karya & Hasil Jadi",
     caption:
-      "Hasil finishing & setup fitment BMW E30 M Tech II bodykit replika dengan velg gold stance rapi.",
+      "Hasil convert bodi 2-door coupe lengkap dengan fresh repaint merah mengkilap, bumper M-Tech II, dan velg BBS di EHRT Garage.",
+    objectPosition: "50% 56%",
+  },
+  {
+    id: "e30-panel-van",
+    src: "/images/workshop/e30-panel-van.jpg",
+    title: "BMW E30 Convert Panel Van Custom",
+    category: "Karya & Hasil Jadi",
+    caption:
+      "Garapan custom langka BMW E30 2-Door Panel Van (Shooting Brake) putih dipadukan velg BBS gold klasik.",
+    objectPosition: "50% 66%",
+  },
+  {
+    id: "e30-touring-putih",
+    src: "/images/workshop/e30-touring-putih.jpg",
+    title: "BMW E30 Touring Convert & BBS RS",
+    category: "Karya & Hasil Jadi",
+    caption:
+      "Konversi bodi BMW E30 Touring (Station Wagon) putih dalam tahap finishing kaca belakang & setup stance BBS RS.",
+    objectPosition: "50% 72%",
+  },
+  {
+    id: "e30-coupe-putih-bengkel",
+    src: "/images/workshop/e30-coupe-putih-bengkel.jpg",
+    title: "BMW E30 Coupe Putih & Ikon E30 Atap",
+    category: "Karya & Hasil Jadi",
+    caption:
+      "Unit BMW E30 Coupe putih bersih bervelg palang 5 silver di halaman garasi di bawah ikon E30 M3 merah EHRT.",
+    objectPosition: "50% 54%",
+  },
+  {
+    id: "e30-krem-hartge",
+    src: "/images/workshop/e30-krem-hartge.jpg",
+    title: "BMW E30 Pre-Facelift Klasik · Hella",
+    category: "Karya & Hasil Jadi",
+    caption:
+      "BMW E30 Pre-Facelift warna krem/beige lengkap bumper chrome, cover foglamp Hella, badge Hartge & velg Bottlecap OEM.",
+    objectPosition: "50% 62%",
   },
   {
     id: "e30-mint-jadi",
@@ -366,6 +419,24 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "Karya & Hasil Jadi",
     caption:
       "Kabin BMW E30 Coupe rapi lengkap dengan setir M-Tech jahitan tricolor, jok sport, dan doortrim segar.",
+  },
+  {
+    id: "e30-convert-kupe-las",
+    src: "/images/workshop/e30-convert-kupe-las.jpg",
+    title: "Fabrikasi Plat & Convert E30 Coupe",
+    category: "Proses Garasi",
+    caption:
+      "Pengelasan quarter panel plat baru dan penyetelan pintu panjang untuk konversi E30 4-door menjadi 2-door coupe.",
+    objectPosition: "50% 55%",
+  },
+  {
+    id: "e30-coupe-merah-proses",
+    src: "/images/workshop/e30-coupe-merah-proses.jpg",
+    title: "Perakitan Pasca Cat E30 Coupe Merah",
+    category: "Proses Garasi",
+    caption:
+      "Tahap perakitan kaca, trim hitam, dan perapihan kabin E30 Coupe 2-door setelah keluar dari ruang cat.",
+    objectPosition: "50% 62%",
   },
   {
     id: "e30-cat-proses",
@@ -414,6 +485,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "Koleksi Part & Velg",
     caption:
       "Stok pintu & panel coupe E30, bemper M-Tech, lampu belakang & velg BBS Style 5.",
+  },
+  {
+    id: "part-doortrim-coupe",
+    src: "/images/workshop/part-doortrim-coupe.jpg",
+    title: "Doortrim & Lis Bodi E30 2-Door Coupe",
+    category: "Koleksi Part & Velg",
+    caption:
+      "Kelengkapan panel doortrim pintu panjang, trim quarter belakang, dan lis bodi untuk proyek convert E30 Coupe.",
+    objectPosition: "50% 55%",
   },
   {
     id: "koleksi-velg-bbs",
@@ -486,10 +566,10 @@ export const CHASSIS_GUIDES: ChassisGuideItem[] = [
       "Inspeksi lantai, bagasi & apron dari karat/keropos serta las sasis rapi",
       "Tuning mesin M10/M20/M40, cek AFM, selang vakum & sistem pendingin",
       "Peremajaan bushing arm, shockbreaker, rack steer & setup velg BBS",
-      "Convert bodi (coupe/M-Tech I/II/custom) & repaint total di bilik cat",
+      "Convert bodi (2-Door Coupe / Touring / Panel Van / M-Tech) & repaint total di bilik cat",
     ],
     popularWork: "Convert Bodi · Total Restoration · Repaint",
-    image: "/images/workshop/e30-hijau-stance.jpg",
+    image: "/images/workshop/e30-coupe-putih-bengkel.jpg",
   },
   {
     id: "e36",
@@ -568,8 +648,9 @@ export const PAINT_COLORS: PaintColorOption[] = [
     description:
       "Merah solid legendaris khas E30 M3 & M-Tech. Memberi aura garang, mencolok di jalan raya, dan terlihat sangat hidup dengan finishing clear coat basah.",
     pairing: "Velg silver / gunmetal + headlamp smoked atau kuning",
-    image: "/images/workshop/e30-merah-repaint.jpg",
-    imageCaption: "Fresh repaint merah mengkilap di bilik cat EHRT Garage.",
+    image: "/images/workshop/e30-coupe-merah-jadi.jpg",
+    imageCaption:
+      "BMW E30 Coupe 2-Door hasil convert & fresh repaint merah di EHRT Garage.",
   },
   {
     id: "mint-custom",
@@ -594,8 +675,6 @@ export const PAINT_COLORS: PaintColorOption[] = [
     description:
       "Hijau tua berkarakter elegan dan dewasa. Di bawah cahaya matahari tampil berkelas, sementara di malam hari terlihat gelap misterius.",
     pairing: "Velg BBS gold center + interior kulit gelap atau tan",
-    image: "/images/workshop/e30-hijau-stance.jpg",
-    imageCaption: "BMW E30 M Tech II bodykit replika hijau gelap berpadu velg gold.",
   },
   {
     id: "diamantschwarz",

@@ -186,7 +186,10 @@ export default function GallerySection() {
                           ? "(max-width: 1024px) 100vw, 66vw"
                           : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       }
-                      className="object-cover object-[50%_58%] film-grade group-hover:scale-105"
+                      style={{
+                        objectPosition: item.objectPosition ?? "50% 58%",
+                      }}
+                      className="object-cover film-grade group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 

@@ -141,9 +141,9 @@ export const PILLARS: PillarItem[] = [
       "Setup fitment velg, suspensi & stance rapi",
     ],
     chassisFocus: "BMW E30 · E36 · E46 · Custom Convert",
-    image: "/images/workshop/e30-convert.jpg",
+    image: "/images/workshop/e30-coupe-merah-jadi.jpg",
     imageCaption:
-      "Unit BMW E30 custom convert di area utama bengkel EHRT Garage.",
+      "BMW E30 Coupe 2-Door hasil convert & finishing rapi di bengkel EHRT Garage.",
   },
   {
     id: "restoration",
@@ -158,9 +158,9 @@ export const PILLARS: PillarItem[] = [
       "Rekondisi interior, kelistrikan & kaki-kaki",
     ],
     chassisFocus: "M10 · M20 · M40 · M50 · Classic Chassis",
-    image: "/images/workshop/e30-epoksi-bodi.jpg",
+    image: "/images/workshop/e30-convert-kupe-las.jpg",
     imageCaption:
-      "Tahap restorasi bodi menyeluruh, pembentukan panel & epoksi sebelum masuk bilik cat.",
+      "Tahap restorasi & fabrikasi pelat bodi menyeluruh sebelum naik epoksi dan masuk bilik cat.",
   },
   {
     id: "repaint",
@@ -175,9 +175,9 @@ export const PILLARS: PillarItem[] = [
       "Finishing clear coat basah mengkilap & poles detail",
     ],
     chassisFocus: "OEM Classic Colors · Custom Shades",
-    image: "/images/workshop/e30-mint-jadi.jpg",
+    image: "/images/workshop/e30-mtech-putih.jpg",
     imageCaption:
-      "BMW E30 2-door M-Tech II warna Mint-Blue selesai repaint di halaman EHRT Garage.",
+      "Kilap cat Alpinweiß basah berpadu livery M-Sport & nat bodi presisi hasil garapan EHRT Garage.",
   },
 ];
 
@@ -635,8 +635,9 @@ export const PAINT_COLORS: PaintColorOption[] = [
     description:
       "Putih klasik paling ikonik untuk BMW E30/E36. Menonjolkan garis tajam bodi M-Tech dan sangat kontras dipadukan dengan livery M-Stripe maupun trim hitam pekat.",
     pairing: "Velg BBS RS silver/polished + list bodi hitam doff",
-    image: "/images/workshop/e30-convert.jpg",
-    imageCaption: "Unit E30 putih hasil convert dengan kontras trim hitam rapi di EHRT Garage.",
+    image: "/images/workshop/e30-coupe-putih-bengkel.jpg",
+    imageCaption:
+      "BMW E30 Coupe Alpinweiß bersih di halaman garasi di bawah ikon E30 M3 merah EHRT.",
   },
   {
     id: "brilliantrot",

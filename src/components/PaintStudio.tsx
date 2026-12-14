@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   Camera,
   Car,
+  ChevronUp,
   MessageCircle,
   Palette,
   RotateCcw,
@@ -24,6 +25,7 @@ export default function PaintStudio() {
   const [headlights, setHeadlights] = useState<HeadlightMode>("yellow");
   const [stance, setStance] = useState<StanceMode>("stance");
   const [wheelFinish, setWheelFinish] = useState<WheelFinish>("silver");
+  const [hoodOpen, setHoodOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"sim" | "photo">("sim");
 
   const current =
@@ -35,6 +37,7 @@ export default function PaintStudio() {
     setHeadlights("off");
     setStance("oem");
     setWheelFinish("silver");
+    setHoodOpen(false);
     setViewMode("sim");
   };
 
@@ -321,7 +324,32 @@ export default function PaintStudio() {
                 </span>
               </div>
 
-              <div className="inline-flex bg-garage-bg border border-garage-border rounded-sm p-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewMode("sim");
+                    setHoodOpen((prev) => !prev);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border font-mono text-[11px] transition-all ${
+                    hoodOpen && viewMode === "sim"
+                      ? "bg-garage-cluster text-black border-garage-cluster font-bold shadow-[0_0_14px_rgba(255,107,0,0.45)]"
+                      : "bg-garage-bg border-garage-border text-garage-cluster hover:border-garage-cluster"
+                  }`}
+                >
+                  <ChevronUp
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                      hoodOpen && viewMode === "sim" ? "rotate-180" : ""
+                    }`}
+                  />
+                  <span>
+                    {hoodOpen && viewMode === "sim"
+                      ? "Tutup Kap"
+                      : "Buka Kap E30"}
+                  </span>
+                </button>
+
+                <div className="inline-flex bg-garage-bg border border-garage-border rounded-sm p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode("sim")}
@@ -348,6 +376,7 @@ export default function PaintStudio() {
                     <span>Foto Asli Garapan</span>
                   </button>
                 )}
+              </div>
               </div>
             </div>
 
@@ -385,6 +414,8 @@ export default function PaintStudio() {
                 stance={stance}
                 wheelFinish={wheelFinish}
                 colorName={current.name}
+                hoodOpen={hoodOpen}
+                onToggleHood={() => setHoodOpen((prev) => !prev)}
               />
             )}
           </div>

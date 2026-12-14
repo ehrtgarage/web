@@ -13,6 +13,8 @@ interface E30PreviewSvgProps {
   stance: StanceMode;
   wheelFinish: WheelFinish;
   colorName: string;
+  hoodOpen: boolean;
+  onToggleHood: () => void;
 }
 
 function BbsWheel({
@@ -91,6 +93,8 @@ export default function E30PreviewSvg({
   stance,
   wheelFinish,
   colorName,
+  hoodOpen,
+  onToggleHood,
 }: E30PreviewSvgProps) {
   const dropY = stance === "stance" ? 9 : 0;
 
@@ -259,6 +263,87 @@ export default function E30PreviewSvg({
               fill="url(#clearcoat)"
             />
 
+            {/* BMW Inline-6 (M20/M50) Engine Bay Reveal when Clamshell Hood Opens */}
+            <g
+              style={{
+                opacity: hoodOpen ? 1 : 0,
+                transition: "opacity 320ms ease",
+              }}
+            >
+              {/* Recessed Dark Engine Compartment Bay */}
+              <path
+                d="M 588 166 L 598 184 L 758 188 L 771 182 Z"
+                fill="#0b0a09"
+                stroke="#26231f"
+                strokeWidth="1.2"
+              />
+              {/* Warm Under-Hood Worklight Glow */}
+              <ellipse
+                cx="676"
+                cy="168"
+                rx="78"
+                ry="22"
+                fill="#FF922B"
+                opacity="0.16"
+              />
+              {/* Engine Block & Slanted Ribbed Valve Cover (6-Cylinder M20) */}
+              <polygon
+                points="612,182 618,154 714,158 712,184"
+                fill="#27272a"
+                stroke="#52525b"
+                strokeWidth="1.2"
+              />
+              <polygon
+                points="622,155 628,145 708,149 706,158"
+                fill="#a1a1aa"
+                stroke="#e4e4e7"
+                strokeWidth="0.9"
+              />
+              {/* Cooling Ribs on Valve Cover */}
+              <line x1="632" y1="149" x2="700" y2="152" stroke="#52525b" strokeWidth="1" />
+              <line x1="631" y1="152" x2="699" y2="155" stroke="#52525b" strokeWidth="1" />
+              {/* 6-Cylinder Aluminum Intake Manifold Runners */}
+              {[632, 644, 656, 668, 680, 692].map((rx) => (
+                <path
+                  key={rx}
+                  d={`M ${rx} 159 Q ${rx + 4} 148 ${rx + 9} 161`}
+                  fill="none"
+                  stroke="#d4d4d8"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              ))}
+              {/* Signature Strut Tower Brace (M-Red Bar) */}
+              <circle cx="674" cy="176" r="10" fill="#18181b" stroke="#71717a" strokeWidth="1.2" />
+              <path
+                d="M 622 172 L 664 148 L 688 148 L 674 176"
+                fill="none"
+                stroke="#C81E1E"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Front Radiator, Fan Shroud & Upper Coolant Hose */}
+              <rect x="734" y="156" width="16" height="27" rx="1.5" fill="#1f2937" stroke="#64748b" strokeWidth="1" />
+              <path
+                d="M 710 156 Q 724 152 734 162"
+                fill="none"
+                stroke="#18181b"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+              {/* Telescopic Hood Gas Strut supporting Forward Clamshell */}
+              <line
+                x1="712"
+                y1="178"
+                x2="716"
+                y2="108"
+                stroke="#a1a1aa"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </g>
+
             {/* M-Tech II Rear Wing / Spoiler */}
             <path
               d="M 122 170 L 112 146 L 166 146 L 180 166 Z"
@@ -389,6 +474,66 @@ export default function E30PreviewSvg({
               strokeOpacity="0.4"
               strokeWidth="3"
             />
+
+            {/* Signature Forward-Hinged BMW E30 Clamshell Hood (Interactive) */}
+            <g
+              onClick={onToggleHood}
+              role="button"
+              tabIndex={0}
+              aria-label={
+                hoodOpen
+                  ? "Tutup kap mesin BMW E30"
+                  : "Buka kap mesin terbalik BMW E30"
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onToggleHood();
+                }
+              }}
+              className="cursor-pointer focus:outline-none"
+              style={{
+                transformOrigin: "774px 182px",
+                transform: hoodOpen ? "rotate(48deg)" : "rotate(0deg)",
+                transition: "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+            >
+              {/* Painted Hood Outer Skin */}
+              <path
+                d="M 584 166 L 690 172 L 774 182 L 774 186 L 592 175 Z"
+                fill="url(#e30Paint)"
+                stroke="#181614"
+                strokeWidth="1.4"
+              />
+              {/* Under-Hood Structural Frame Ribbing (visible when opened forward) */}
+              <line
+                x1="596"
+                y1="173"
+                x2="764"
+                y2="184"
+                stroke="#1c1917"
+                strokeWidth="2.5"
+                opacity={hoodOpen ? 0.9 : 0}
+              />
+              {/* Gloss Highlight along Hood Crest */}
+              <line
+                x1="590"
+                y1="166"
+                x2="768"
+                y2="181"
+                stroke="#ffffff"
+                strokeOpacity="0.32"
+                strokeWidth="1.4"
+              />
+            </g>
+
+            {/* Front Nose Clamshell Hinge Pivot Indicator */}
+            <circle
+              cx="774"
+              cy="182"
+              r={hoodOpen ? "3" : "2"}
+              fill={hoodOpen ? "#FF6B00" : "#52525b"}
+            />
           </g>
         </svg>
       </div>
@@ -402,11 +547,16 @@ export default function E30PreviewSvg({
             ? "KUNING KLASIK"
             : headlights === "white"
             ? "PUTIH TERANG"
-            : "MATI"}
+            : "MATI"}{" "}
+          · KAP: {hoodOpen ? "TERBUKA (CLAMSHELL)" : "TERTUTUP"}
         </span>
-        <span className="text-garage-sand/80">
-          Klik opsi di kiri untuk meracik E30 Anda
-        </span>
+        <button
+          type="button"
+          onClick={onToggleHood}
+          className="text-garage-cluster-soft hover:text-garage-cluster underline-offset-2 hover:underline transition-colors"
+        >
+          {hoodOpen ? "Tutup kap mesin" : "Klik kap mesin untuk buka ke depan"}
+        </button>
       </div>
     </div>
   );

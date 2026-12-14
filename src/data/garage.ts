@@ -118,6 +118,10 @@ export const GARAGE_INFO = {
   instagramHandle: "@ehrt.garage",
   facebook: "https://www.facebook.com/ehrt.garage",
   facebookHandle: "EHRT Garage",
+  shopee: "https://shopee.co.id/ehrt.garage",
+  shopeeHandle: "ehrt.garage",
+  tokopedia: "https://www.tokopedia.com/ehrt-garage",
+  tokopediaHandle: "ehrt-garage",
   chassisSupported: [
     "BMW E30",
     "BMW E36",

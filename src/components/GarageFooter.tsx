@@ -10,6 +10,8 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  ShoppingBag,
+  Store,
 } from "lucide-react";
 import { GARAGE_INFO, buildWhatsAppLink } from "@/data/garage";
 import { playStarterSound } from "@/lib/starterSound";
@@ -168,10 +170,10 @@ export default function GarageFooter() {
             </ul>
           </div>
 
-          {/* Col 4: Pit-Stop & Komunitas */}
+          {/* Col 4: Pit-Stop, Komunitas & Toko */}
           <div className="md:col-span-3 min-w-0 space-y-4">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-garage-red-bright">
-              Kontak &amp; Media Sosial
+              Kontak, Sosmed &amp; Toko
             </p>
 
             <div className="space-y-3 text-xs sm:text-sm text-garage-sand/90">
@@ -196,24 +198,42 @@ export default function GarageFooter() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="grid grid-cols-2 gap-2 pt-1">
               <a
                 href={GARAGE_INFO.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-red text-xs text-garage-cream transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-red text-xs text-garage-cream transition-colors min-w-0"
               >
-                <Instagram className="w-3.5 h-3.5 text-garage-red-bright" />
-                <span>{GARAGE_INFO.instagramHandle}</span>
+                <Instagram className="w-3.5 h-3.5 text-garage-red-bright shrink-0" />
+                <span className="truncate">{GARAGE_INFO.instagramHandle}</span>
               </a>
               <a
                 href={GARAGE_INFO.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-m-sky text-xs text-garage-cream transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-m-sky text-xs text-garage-cream transition-colors min-w-0"
               >
-                <Facebook className="w-3.5 h-3.5 text-garage-m-sky" />
-                <span>{GARAGE_INFO.facebookHandle}</span>
+                <Facebook className="w-3.5 h-3.5 text-garage-m-sky shrink-0" />
+                <span className="truncate">{GARAGE_INFO.facebookHandle}</span>
+              </a>
+              <a
+                href={GARAGE_INFO.shopee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#EE4D2D] text-xs text-garage-cream transition-colors min-w-0"
+              >
+                <ShoppingBag className="w-3.5 h-3.5 text-[#EE4D2D] shrink-0" />
+                <span className="truncate">Shopee</span>
+              </a>
+              <a
+                href={GARAGE_INFO.tokopedia}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#03AC0E] text-xs text-garage-cream transition-colors min-w-0"
+              >
+                <Store className="w-3.5 h-3.5 text-[#03AC0E] shrink-0" />
+                <span className="truncate">Tokopedia</span>
               </a>
             </div>
           </div>

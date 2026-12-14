@@ -167,7 +167,12 @@ export default function RootLayout({
             description: service.shortDesc,
           },
         })),
-        sameAs: [GARAGE_INFO.instagram, GARAGE_INFO.facebook],
+        sameAs: [
+          GARAGE_INFO.instagram,
+          GARAGE_INFO.facebook,
+          GARAGE_INFO.shopee,
+          GARAGE_INFO.tokopedia,
+        ],
       },
       {
         "@type": "WebSite",

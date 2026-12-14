@@ -146,21 +146,21 @@ export default function PillarsShowcase() {
 
         {/* Interactive Before / After Real EHRT Garage Reveal */}
         <div className="mt-10 bg-garage-bg border border-garage-border rounded-sm p-5 sm:p-8 space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div>
+          <div className="space-y-4">
+            <div className="max-w-3xl">
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-garage-cluster mb-1">
                 Dokumentasi Nyata Sebelum &amp; Sesudah
               </p>
               <h3 className="font-display text-3xl sm:text-4xl tracking-wide text-garage-cream">
                 {activeCase.title}
               </h3>
-              <p className="text-xs sm:text-sm text-garage-sand/85 max-w-2xl mt-1">
+              <p className="text-xs sm:text-sm text-garage-sand/85 mt-1">
                 {activeCase.subtitle}
               </p>
             </div>
 
-            {/* Preset Switcher for 2 Real Cases */}
-            <div className="flex flex-wrap gap-2 shrink-0">
+            {/* Equal-width 4-Tab Case Switcher across all viewports */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               {BEFORE_AFTER_CASES.map((item) => {
                 const selected = item.id === activeCaseId;
                 return (
@@ -168,9 +168,9 @@ export default function PillarsShowcase() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveCaseId(item.id)}
-                    className={`font-mono text-[11px] px-3.5 py-2 rounded-sm border transition-all ${
+                    className={`font-mono text-[11px] sm:text-xs px-3 py-2.5 rounded-sm border text-left transition-all leading-snug ${
                       selected
-                        ? "bg-garage-red border-garage-red text-white"
+                        ? "bg-garage-red border-garage-red text-white shadow-md shadow-garage-red/20"
                         : "bg-garage-surface border-garage-border text-garage-sand hover:border-garage-sand/50"
                     }`}
                   >

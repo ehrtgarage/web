@@ -330,10 +330,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "e30-hijau-stance",
     src: "/images/workshop/e30-hijau-stance.jpg",
-    title: "BMW E30 M-Tech II Dark Green",
+    title: "BMW E30 M TECH II BODYKIT REPLIKA",
     category: "Karya & Hasil Jadi",
     caption:
-      "Hasil finishing & setup fitment BMW E30 M-Tech II dengan velg BBS gold stance rapi.",
+      "Hasil finishing & setup fitment BMW E30 M Tech II bodykit replika dengan velg gold stance rapi.",
   },
   {
     id: "e30-mint-jadi",
@@ -595,7 +595,7 @@ export const PAINT_COLORS: PaintColorOption[] = [
       "Hijau tua berkarakter elegan dan dewasa. Di bawah cahaya matahari tampil berkelas, sementara di malam hari terlihat gelap misterius.",
     pairing: "Velg BBS gold center + interior kulit gelap atau tan",
     image: "/images/workshop/e30-hijau-stance.jpg",
-    imageCaption: "BMW E30 M-Tech II hijau gelap berpadu velg BBS gold.",
+    imageCaption: "BMW E30 M Tech II bodykit replika hijau gelap berpadu velg gold.",
   },
   {
     id: "diamantschwarz",

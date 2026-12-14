@@ -170,6 +170,7 @@ export default function RootLayout({
         sameAs: [
           GARAGE_INFO.instagram,
           GARAGE_INFO.facebook,
+          GARAGE_INFO.tiktok,
           GARAGE_INFO.shopee,
           GARAGE_INFO.tokopedia,
         ],

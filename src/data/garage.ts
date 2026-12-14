@@ -118,6 +118,8 @@ export const GARAGE_INFO = {
   instagramHandle: "@ehrt.garage",
   facebook: "https://www.facebook.com/ehrt.garage",
   facebookHandle: "EHRT Garage",
+  tiktok: "https://www.tiktok.com/@ehrt.garage",
+  tiktokHandle: "@ehrt.garage",
   shopee: "https://shopee.co.id/ehrt.garage",
   shopeeHandle: "ehrt.garage",
   tokopedia: "https://www.tokopedia.com/ehrt-garage",

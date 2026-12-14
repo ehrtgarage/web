@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { GARAGE_INFO, buildWhatsAppLink } from "@/data/garage";
 import { playStarterSound } from "@/lib/starterSound";
+import { TikTokIcon } from "@/components/BrandIcons";
 
 const FOOTER_NAV = [
   { label: "Spesialisasi & Before/After", href: "#spesialisasi" },
@@ -170,10 +171,10 @@ export default function GarageFooter() {
             </ul>
           </div>
 
-          {/* Col 4: Pit-Stop, Komunitas & Toko */}
+          {/* Col 4: Kontak, Media Sosial & Online Shop */}
           <div className="md:col-span-3 min-w-0 space-y-4">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-garage-red-bright">
-              Kontak, Sosmed &amp; Toko
+              Kontak &amp; Kanal Resmi
             </p>
 
             <div className="space-y-3 text-xs sm:text-sm text-garage-sand/90">
@@ -198,43 +199,67 @@ export default function GarageFooter() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <a
-                href={GARAGE_INFO.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-red text-xs text-garage-cream transition-colors min-w-0"
-              >
-                <Instagram className="w-3.5 h-3.5 text-garage-red-bright shrink-0" />
-                <span className="truncate">{GARAGE_INFO.instagramHandle}</span>
-              </a>
-              <a
-                href={GARAGE_INFO.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-m-sky text-xs text-garage-cream transition-colors min-w-0"
-              >
-                <Facebook className="w-3.5 h-3.5 text-garage-m-sky shrink-0" />
-                <span className="truncate">{GARAGE_INFO.facebookHandle}</span>
-              </a>
-              <a
-                href={GARAGE_INFO.shopee}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#EE4D2D] text-xs text-garage-cream transition-colors min-w-0"
-              >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#EE4D2D] shrink-0" />
-                <span className="truncate">Shopee</span>
-              </a>
-              <a
-                href={GARAGE_INFO.tokopedia}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#03AC0E] text-xs text-garage-cream transition-colors min-w-0"
-              >
-                <Store className="w-3.5 h-3.5 text-[#03AC0E] shrink-0" />
-                <span className="truncate">Tokopedia</span>
-              </a>
+            {/* Group 1: Media Sosial */}
+            <div className="pt-2 border-t border-garage-border/60 space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-garage-muted">
+                Media Sosial
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={GARAGE_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-red text-xs text-garage-cream transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-garage-red-bright shrink-0" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={GARAGE_INFO.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-[#25F4EE] text-xs text-garage-cream transition-colors"
+                >
+                  <TikTokIcon className="w-3.5 h-3.5 text-[#25F4EE] shrink-0" />
+                  <span>TikTok</span>
+                </a>
+                <a
+                  href={GARAGE_INFO.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-m-sky text-xs text-garage-cream transition-colors"
+                >
+                  <Facebook className="w-3.5 h-3.5 text-garage-m-sky shrink-0" />
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Group 2: Online Shop */}
+            <div className="pt-2 border-t border-garage-border/60 space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-garage-cluster-soft">
+                Online Shop · Part Resmi
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={GARAGE_INFO.shopee}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#EE4D2D] text-xs text-garage-cream transition-colors min-w-0"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#EE4D2D] shrink-0" />
+                  <span className="truncate">Shopee</span>
+                </a>
+                <a
+                  href={GARAGE_INFO.tokopedia}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-garage-surface border border-garage-border hover:border-[#03AC0E] text-xs text-garage-cream transition-colors min-w-0"
+                >
+                  <Store className="w-3.5 h-3.5 text-[#03AC0E] shrink-0" />
+                  <span className="truncate">Tokopedia</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

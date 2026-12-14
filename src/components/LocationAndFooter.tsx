@@ -5,17 +5,11 @@ import Image from "next/image";
 import {
   Clock,
   ExternalLink,
-  Facebook,
-  Instagram,
   MapPin,
   MessageCircle,
   Phone,
-  Share2,
-  ShoppingBag,
-  Store,
 } from "lucide-react";
 import { GARAGE_INFO, SERVICES, buildWhatsAppLink } from "@/data/garage";
-import { TikTokIcon } from "@/components/BrandIcons";
 import GarageMapHud from "@/components/GarageMapHud";
 import GarageFooter from "@/components/GarageFooter";
 
@@ -263,78 +257,6 @@ export default function LocationAndFooter() {
                     <p className="text-sm text-garage-cream mt-0.5">
                       {GARAGE_INFO.whatsappDisplay} ({GARAGE_INFO.pic})
                     </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 pt-3 border-t border-garage-border">
-                  <Share2 className="w-5 h-5 text-garage-red-bright shrink-0 mt-0.5" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-mono text-xs uppercase tracking-wider text-garage-muted">
-                      Media Sosial Resmi
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      <a
-                        href={GARAGE_INFO.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-red text-xs text-garage-cream transition-colors"
-                      >
-                        <Instagram className="w-3.5 h-3.5 text-garage-red-bright" />
-                        <span>Instagram</span>
-                        <ExternalLink className="w-3 h-3 text-garage-muted" />
-                      </a>
-                      <a
-                        href={GARAGE_INFO.tiktok}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-[#25F4EE] text-xs text-garage-cream transition-colors"
-                      >
-                        <TikTokIcon className="w-3.5 h-3.5 text-[#25F4EE]" />
-                        <span>TikTok</span>
-                        <ExternalLink className="w-3 h-3 text-garage-muted" />
-                      </a>
-                      <a
-                        href={GARAGE_INFO.facebook}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-garage-m-sky text-xs text-garage-cream transition-colors"
-                      >
-                        <Facebook className="w-3.5 h-3.5 text-garage-m-sky" />
-                        <span>Facebook</span>
-                        <ExternalLink className="w-3 h-3 text-garage-muted" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 pt-3 border-t border-garage-border">
-                  <Store className="w-5 h-5 text-garage-cluster shrink-0 mt-0.5" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-mono text-xs uppercase tracking-wider text-garage-muted">
-                      Online Shop · Part &amp; Aksesori
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      <a
-                        href={GARAGE_INFO.shopee}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-[#EE4D2D] text-xs text-garage-cream transition-colors"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5 text-[#EE4D2D]" />
-                        <span>Shopee</span>
-                        <ExternalLink className="w-3 h-3 text-garage-muted" />
-                      </a>
-                      <a
-                        href={GARAGE_INFO.tokopedia}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-garage-surface border border-garage-border hover:border-[#03AC0E] text-xs text-garage-cream transition-colors"
-                      >
-                        <Store className="w-3.5 h-3.5 text-[#03AC0E]" />
-                        <span>Tokopedia</span>
-                        <ExternalLink className="w-3 h-3 text-garage-muted" />
-                      </a>
-                    </div>
                   </div>
                 </div>
 

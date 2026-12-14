@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, Gauge, MessageCircle, Wrench } from "lucide-react";
 import { CHASSIS_GUIDES, buildWhatsAppLink } from "@/data/garage";
+import CheckControlPanel from "@/components/CheckControlPanel";
 
 export default function ChassisGuide() {
   const [selectedId, setSelectedId] = useState(CHASSIS_GUIDES[0].id);
@@ -158,6 +159,9 @@ export default function ChassisGuide() {
             </div>
           </div>
         </div>
+
+        {/* Classic BMW E30/E34 Overhead Check Control Diagnostic Panel */}
+        <CheckControlPanel activeChassis={current.code} />
       </div>
     </section>
   );

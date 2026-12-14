@@ -153,14 +153,14 @@ export default function GallerySection() {
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className={`group relative flex flex-col overflow-hidden rounded-sm border border-[#2a2621] bg-[#13110f] text-left focus:outline-none focus:ring-2 focus:ring-garage-cluster transition-colors hover:border-garage-cluster/60 ${
+                  className={`group relative h-full flex flex-col overflow-hidden rounded-sm border border-[#2a2621] bg-[#13110f] text-left focus:outline-none focus:ring-2 focus:ring-garage-cluster transition-colors hover:border-garage-cluster/60 ${
                     idx === 0 && filter === "Semua"
                       ? "sm:col-span-2 lg:col-span-2"
                       : ""
                   }`}
                 >
                   {/* Negative Edge Metadata Top */}
-                  <div className="w-full px-3 py-1.5 flex items-center justify-between bg-[#0e0c0b] border-b border-[#24201c] font-mono text-[10px] tracking-widest">
+                  <div className="w-full px-3 py-1.5 flex items-center justify-between bg-[#0e0c0b] border-b border-[#24201c] font-mono text-[10px] tracking-widest shrink-0">
                     <span className="text-garage-cluster font-semibold">
                       ▶ {frameCode}
                     </span>
@@ -171,10 +171,10 @@ export default function GallerySection() {
 
                   {/* Image Container */}
                   <div
-                    className={`relative w-full overflow-hidden ${
+                    className={`relative w-full flex-1 overflow-hidden ${
                       idx === 0 && filter === "Semua"
-                        ? "aspect-[16/9]"
-                        : "aspect-[4/3]"
+                        ? "aspect-[16/10] sm:aspect-[16/9]"
+                        : "aspect-square"
                     }`}
                   >
                     <Image

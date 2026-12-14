@@ -93,14 +93,14 @@ export const GARAGE_INFO = {
   name: "EHRT Garage",
   fullName: "Ega Hermawan Racing Team",
   siteUrl: SITE_URL,
-  established: "2018",
+  established: "2008",
   pic: "Admin",
   tagline:
     "Spesialis BMW Klasik, Convert, Restoration & Repaint — Dari Penghobi, Untuk Penghobi.",
   heroSubtitle:
     "Dari perawatan rutin, perbaikan kaki-kaki, konversi bodi ikonik hingga restorasi & repaint total khusus BMW. Dikerjakan dengan teliti di bengkel bernuansa garasi komunitas di Cibadak, Sukabumi.",
   story: [
-    "Berdiri sejak 2018 di Cibadak, Sukabumi, EHRT Garage (Ega Hermawan Racing Team) lahir dari kecintaan mendalam terhadap dunia balap dan BMW klasik—khususnya seri E30 hingga berbagai generasi BMW lainnya.",
+    "Berdiri sejak 2008 di Cibadak, Sukabumi, EHRT Garage (Ega Hermawan Racing Team) lahir dari kecintaan mendalam terhadap dunia balap dan BMW klasik—khususnya seri E30 hingga berbagai generasi BMW lainnya.",
     "Kami percaya merawat BMW bukan sekadar mengganti komponen, melainkan menjaga karakter, presisi, dan kepuasan pemiliknya. Di sini, Anda bisa berdiskusi langsung di depan ruang mesin bersama tim kami, dalam suasana garasi berfasad bambu yang santai dan terbuka layaknya rumah para Bimmer.",
   ],
   address: "Jl. Raya Karang Tengah, Cibadak, Kab. Sukabumi, Jawa Barat",
@@ -297,7 +297,7 @@ export const ADVANTAGES: AdvantageItem[] = [
     number: "01",
     title: "Fokus Spesialis BMW Luar-Dalam",
     description:
-      "Berpengalaman sejak 2018 mendalami karakter khas BMW—mulai dari E30, E36, E46 hingga generasi BMW lainnya, baik mesin, kelistrikan, maupun bodi.",
+      "Berpengalaman sejak 2008 mendalami karakter khas BMW—mulai dari E30, E36, E46 hingga generasi BMW lainnya, baik mesin, kelistrikan, maupun bodi.",
     image: "/images/workshop/mesin-bmw.jpg",
   },
   {

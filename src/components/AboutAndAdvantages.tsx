@@ -84,7 +84,7 @@ export default function AboutAndAdvantages() {
             <div className="grid grid-cols-3 gap-3 pt-4 border-t border-garage-border">
               <div className="bg-garage-bg border border-garage-border p-3.5 rounded-sm">
                 <p className="font-display text-2xl sm:text-3xl text-garage-cream">
-                  2018
+                  {GARAGE_INFO.established}
                 </p>
                 <p className="font-mono text-[11px] text-garage-muted uppercase">
                   Tahun Berdiri
